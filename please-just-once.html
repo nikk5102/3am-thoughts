@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Please. Just once.</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Caveat:wght@500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #1b1320;
+    --bg-glow: #3a1f3d;
+    --paper: #f3e9e4;
+    --ink: #3b2a33;
+    --soft: #8a6b78;
+    --rose: #b4536b;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { min-height: 100%; }
+  body {
+    background: radial-gradient(ellipse at 50% 0%, var(--bg-glow), var(--bg) 70%);
+    background-attachment: fixed;
+    color: var(--ink);
+    font-family: "Cormorant Garamond", Georgia, serif;
+    display: flex;
+    justify-content: center;
+    padding: 48px 16px 80px;
+  }
+  .letter {
+    width: 100%;
+    max-width: 620px;
+    background: var(--paper);
+    padding: 56px 44px 64px;
+    border-radius: 4px;
+    box-shadow: 0 30px 80px rgba(0,0,0,.5);
+    position: relative;
+  }
+  h1 {
+    font-family: "Caveat", cursive;
+    font-weight: 500;
+    font-size: 2.6rem;
+    color: var(--rose);
+    margin-bottom: 32px;
+  }
+  p {
+    font-size: 1.28rem;
+    line-height: 1.75;
+    margin-bottom: 1.3em;
+    opacity: 0;
+    transform: translateY(6px);
+    transition: opacity 1.6s ease, transform 1.6s ease;
+  }
+  p.show { opacity: 1; transform: none; }
+  .home { font-style: italic; color: var(--rose); }
+  .last {
+    font-family: "Caveat", cursive;
+    font-size: 1.9rem;
+    color: var(--rose);
+    line-height: 1.4;
+    margin-top: 2em;
+  }
+  .hint {
+    position: fixed;
+    bottom: 18px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: var(--soft);
+    font-size: .95rem;
+    transition: opacity .8s;
+  }
+  .hint.hide { opacity: 0; pointer-events: none; }
+  @media (max-width: 480px) {
+    .letter { padding: 40px 24px 48px; }
+    p { font-size: 1.18rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    p { transition: none; opacity: 1; transform: none; }
+  }
+</style>
+</head>
+<body>
+<main class="letter">
+  <h1>Please. Just once.</h1>
+
+  <p>I'm so tired. My heart keeps running back to you like it doesn't know the way anywhere else.</p>
+
+  <p>I tried to hate you. I swear I tried. I sat there listing everything you did, and then I remembered the way you laughed, and it all fell apart. I can't even be angry at you properly. How unfair is that?</p>
+
+  <p>I miss you in the stupidest ways. When I'm eating something I love. When my phone lights up and for one second I think it's you. When something good happens and my whole body turns toward you before I remember you're not there.</p>
+
+  <p>And I have good news. I wanted to run to you with it. I wanted to see your face when I told you. I wanted you to be proud of me. Now it just sits in my chest, because the person it belongs to isn't here to hear it.</p>
+
+  <p>Do you know what I want? I want to walk up to you and hold you so tight you can't breathe. I want to put my face in your neck and feel everything go quiet. That sukoon. That feeling of <span class="home">home.</span> I didn't know a person could feel like that until you. Now my arms feel empty all the time.</p>
+
+  <p>I'm not asking you to owe me anything. I'm just asking, why did it have to be you that I loved like this? I gave you all of me, and I'd do it again. That's the worst part.</p>
+
+  <p>I keep wishing you'd come back and choose me. Just me. I'd forget everything, every hurt, every fight. I just want you.</p>
+
+  <p>Even if you never read this, I need you to know that someone loved you with her whole heart, and she's still sitting here, missing you, wishing you'd come back.</p>
+
+  <p class="last">Please come back, even for one hug.</p>
+</main>
+<div class="hint" id="hint">scroll slowly</div>
+
+<script>
+  const paras = document.querySelectorAll('.letter p');
+  const hint = document.getElementById('hint');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('show');
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.3 });
+  paras.forEach(p => io.observe(p));
+  paras[0].classList.add('show');
+  window.addEventListener('scroll', () => hint.classList.add('hide'), { once: true });
+</script>
+</body>
+</html>
